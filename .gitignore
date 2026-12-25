@@ -1,0 +1,15 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local scratch / captured samples (avoid committing sensitive tokens/cookies)
+*.local.lpx
+*.local.js
+*.har
+captures/
