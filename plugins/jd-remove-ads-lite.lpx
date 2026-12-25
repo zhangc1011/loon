@@ -1,0 +1,38 @@
+#!name = 京东去广告精简版
+#!desc = 基于实测抓包拦截京东开屏广告配置/1125x2436开屏图、xview 弹窗、/da/ 推广图及高频埋点监控上报（零 JS，不拦截支付/风控/商品图）。
+#!author = Antigravity
+#!homepage = https://github.com/zhangc1011/loon
+#!system = iOS,iPadOS
+#!date = 2026-12-25
+#!tag = 去广告,京东
+
+[Rule]
+# 高频埋点与性能/异常/调试上报（DNS 层直接拦截，无 MitM 开销）
+DOMAIN, mars.jd.com, REJECT
+DOMAIN, perf.m.jd.com, REJECT
+DOMAIN, h5speed.m.jd.com, REJECT
+DOMAIN, uranus.jd.com, REJECT
+DOMAIN, anti-sdk-report.m.jd.com, REJECT
+DOMAIN, cactus.jd.com, REJECT
+DOMAIN, mllog.jd.com, REJECT
+DOMAIN, ex.m.jd.com, REJECT
+DOMAIN, policy.jd.com, REJECT
+DOMAIN, cltm.jd.com, REJECT
+DOMAIN, dsap.jd.com, REJECT
+DOMAIN-SUFFIX, jddebug.com, REJECT
+
+[Rewrite]
+# 京东开屏 / 启动广告配置接口
+^https?:\/\/api\.m\.jd\.com\/client\.action\?(?:.*&)?functionId=(start|home_launchConfig|queryMaterialAdverts)(?:&|$) reject-200
+
+# 京东 1125x2436 全屏开屏图（实测命中）
+^https?:\/\/m\.360buyimg\.com\/mobilecms\/s1125x2436_jfs\/ reject-img
+
+# 京东 xview 弹窗 / 领券浮层 JSON
+^https?:\/\/storage\.360buyimg\.com\/xview\/ reject-dict
+
+# 京东 /da/ 推广广告素材图
+^https?:\/\/img1\.360buyimg\.com\/da\/ reject-img
+
+[Mitm]
+hostname = api.m.jd.com, m.360buyimg.com, storage.360buyimg.com, img1.360buyimg.com
